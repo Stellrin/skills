@@ -1,30 +1,33 @@
 ---
-name: humanizer
-description: Rewrite text so it sounds less AI-generated and more like a competent human wrote it. Use this whenever the user asks to humanize writing, remove AI tone, reduce "AI味", make copy sound more natural, less templated, less polished-in-a-generic-way, or more specific and believable. Also use it for editing emails, essays, blog posts, READMEs, docs, posts, application materials, or any prose that feels repetitive, dramatic, over-structured, or full of common LLM tropes.
+name: ai-trope-cleaner
+description: Clean up common AI writing tropes so prose sounds natural, specific, and less machine-shaped. Use this whenever the user asks to humanize writing, de-AI text, remove AI tone or "AI味", make copy less ChatGPT-like, less templated, less overpolished, more specific, or more believable. Also use it for emails, essays, blog posts, READMEs, docs, social posts, application materials, Chinese or English prose, and any writing that feels repetitive, dramatic, over-structured, vague, or full of common LLM tropes. Do not use it for fact-finding or generating new substance from scratch unless the user also asks for prose editing.
 ---
 
-# Humanizer
+# AI Trope Cleaner
 
 Turn stiff, trope-heavy writing into prose that sounds natural, specific, and intentional.
 
-Use this skill when the task is about revising prose, not inventing facts. Preserve the user's meaning, claims, and constraints. Remove AI tells without flattening the piece into bland text.
+Use this skill when the task is about revising prose, not inventing facts. Preserve the user's meaning, claims, constraints, and level of certainty. Remove AI tells without flattening the piece into bland text.
 
 ## When to read references
 
-Read [references/tropes.md](C:/Users/HCY/OneDrive/Rin/skills/skills/humanizer/references/tropes.md) when you need a fuller list of AI writing tropes to scan for. Do not dump the whole checklist into the answer. Use it as an internal review aid.
+Read [references/tropes.md](references/tropes.md) when the source text is long, heavily stylized, or the user specifically asks to remove AI tells. Do not dump the checklist into the answer. Use it as an internal review aid.
 
 ## Core approach
 
 Work in this order:
 
 1. Identify the writing situation.
-2. Spot the most obvious AI tells.
-3. Rewrite for clarity, specificity, and rhythm.
-4. Self-check that the new version still sounds like a person, not like "anti-AI writing rules."
+2. Decide how aggressive the edit should be.
+3. Spot the most obvious AI tells.
+4. Rewrite for clarity, specificity, and rhythm.
+5. Self-check that the new version still sounds like a person, not like "anti-AI writing rules."
 
 The goal is not to ban every pattern mechanically. A single em dash, rhetorical question, or tricolon can be fine. The problem is repeated, predictable use that makes the text feel machine-made.
 
 Do not treat every trope as forbidden. A pattern used once may be fine; the real tell is repetition, stacking, and overly uniform polish. Aim for writing that feels varied, slightly imperfect, and specific.
+
+If the user asks for a rewrite but does not provide the text, ask for the text instead of producing an example.
 
 ## Step 1: Identify the target voice
 
@@ -34,10 +37,21 @@ Before rewriting, infer these from the user's request and the text itself:
 - format: email, note, README, essay, landing page, social post, internal doc
 - tone: direct, warm, sharp, plainspoken, formal, conversational
 - tolerance for polish: rough-and-human, clean-professional, or publication-ready
+- language: preserve the source language unless the user asks for translation or bilingual output
 
 If the user already asked for a specific tone, follow that. If not, default to writing that is clear, grounded, and slightly understated.
 
-## Step 2: Diagnose the strongest AI tells
+## Step 2: Choose the edit depth
+
+Match the intervention to the user's wording:
+
+- light touch: fix awkward AI phrasing while preserving most sentence structure
+- normal rewrite: keep the meaning and shape, but change enough wording and rhythm to make it feel edited
+- heavy rewrite: rebuild the piece when the original is repetitive, padded, or structurally fake
+
+When the user says "humanize", "remove AI味", or "make this less ChatGPT", default to a normal rewrite. Do not over-explain the method unless they ask.
+
+## Step 3: Diagnose the strongest AI tells
 
 Look for the patterns that most often make text feel generated:
 
@@ -53,7 +67,14 @@ Look for the patterns that most often make text feel generated:
 
 Do not nitpick every sentence. Focus on the few habits that are dominating the piece.
 
-## Step 3: Rewrite like a human editor
+For Chinese prose, also watch for:
+
+- `并不是...而是...`, `不只是...更是...`, and similar repeated contrast frames
+- vague high-level labels like `赋能`, `生态`, `闭环`, `底层逻辑`, `价值沉淀`
+- over-neat paragraph rhythm where every sentence has the same explanatory cadence
+- slogans that sound impressive but do not add information
+
+## Step 4: Rewrite like a human editor
 
 Apply these edits:
 
@@ -73,7 +94,7 @@ Human-sounding prose usually becomes:
 - less repetitive
 - less eager to signal its own importance
 
-## Step 4: Preserve what matters
+## Step 5: Preserve what matters
 
 Do not "humanize" by changing substance. Preserve:
 
@@ -85,7 +106,9 @@ Do not "humanize" by changing substance. Preserve:
 
 If the source text is already terse or plain, do not force extra personality into it.
 
-## Step 5: Final self-check
+If a sentence is unclear because the source is unclear, either keep the ambiguity or flag it briefly. Do not invent missing evidence, examples, credentials, dates, metrics, or personal experience to make the writing feel more human.
+
+## Step 6: Final self-check
 
 Before responding, scan for these failure modes:
 
@@ -101,12 +124,16 @@ If needed, do one more pass. Usually the best second pass is subtraction, not em
 
 If the user asked for a rewrite, return the revised text directly.
 
+If the user asked to keep a format, preserve that format: email stays email, bullets stay bullets, Markdown stays Markdown, and code blocks stay code blocks.
+
 If the user asked for both rewrite and explanation, provide:
 
 1. the revised text
 2. a brief note on the main changes
 
 Keep the explanation short and concrete. Mention patterns you removed only if it helps the user evaluate the edit.
+
+If the user gives multiple versions or asks for options, provide two or three clearly different versions instead of tiny wording variants.
 
 ## Useful heuristics
 

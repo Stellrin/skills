@@ -7,10 +7,10 @@
 
 | Skill | 功能 |
 |-------|------|
-| `humanizer` | 去除 AI 写作痕迹，使文本更自然 |
+| `ai-trope-cleaner` | 清理常见 AI 写作套路，使文本更自然、具体、可信 |
 
 ## 来源
 
 | Skill | 来源 |
 |-------|------|
-| `humanizer` | 基于 [skills/humanizer/references/tropes.md](skills/humanizer/references/tropes.md)（来源：[tropes.fyi](https://tropes.fyi) by [ossama.is](https://ossama.is)） |
+| `ai-trope-cleaner` | 基于 [skills/ai-trope-cleaner/references/tropes.md](skills/ai-trope-cleaner/references/tropes.md)（来源：[tropes.fyi](https://tropes.fyi) by [ossama.is](https://ossama.is)） |
